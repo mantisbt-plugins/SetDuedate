@@ -14,9 +14,31 @@ print_manage_menu();
 <?php echo lang_get( 'duedate_days' ) ?>
 </td>
 <td class="center">
-<input type="text" size="3" maxlength="3" name="duedate_days" value="<?php echo plugin_config_get( 'duedate_days' )?>"/>
+<input type="text" size="3" maxlength="3" name="duedate_days_default" value="<?php echo plugin_config_get( 'duedate_days_default' )?>"/>
 </td>
 </tr>
+
+<?php
+$t_priority_levels = MantisEnum::getValues( config_get( 'priority_enum_string' ) );
+
+		foreach( $t_priority_levels as $t_priority_level ) 
+			{
+			$t_priority_string = MantisEnum::getLabel( lang_get( 'priority_enum_string' ), $t_priority_level); 
+			?>
+			<tr <?php echo helper_alternate_class() ?>>
+			<td class="category">
+			<?php echo lang_get( 'duedate_priority' ) . $t_priority_string ?>
+			</td>
+			<td class="center">
+			<input type="text" size="3" maxlength="3" name="<?php echo('duedate_days_priority_' . $t_priority_level)?>" value="<?php echo plugin_config_get( "duedate_days_priority_" . $t_priority_level )?>"/>
+			</td>
+			</tr>
+
+
+			<?php
+			}
+
+?>
 
 <tr>
 <td class="center" colspan="3">
