@@ -6,7 +6,7 @@ class SetDuedatePlugin extends MantisPlugin {
 		$this->name = 'SetDuedate';    
 		$this->description = 'Ability to set duedate upon registering';    
 		$this->page = 'config';           
-		$this->version = '2.1';     
+		$this->version = '2.11';     
 		$this->requires = array( 'MantisCore' => '1.2.0', );
 		$this->author = 'Cas Nuy / Istvan Baktai';        
 		$this->contact = '';       
@@ -38,7 +38,7 @@ class SetDuedatePlugin extends MantisPlugin {
 			if (in_array($p_bug_data->priority, $priorities)) {
 				$days = plugin_config_get('duedate_days_priority_' . $p_bug_data->priority);
 			} else {
-				$days = plugin_config_get('duedate_days_default')
+				$days = plugin_config_get('duedate_days_default');
 			}
 
 			$bookdate= time() ;
