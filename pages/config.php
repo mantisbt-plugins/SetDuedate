@@ -4,10 +4,17 @@ access_ensure_global_level( config_get( 'manage_plugin_threshold' ) );
 html_page_top1( lang_get( 'plugin_format_title' ) );
 html_page_top2();
 print_manage_menu();
+$link=plugin_page('cat_definition');
+
 ?>
 <br/>
 <form action="<?php echo plugin_page( 'config_edit' ) ?>" method="post">
 <table align="center" class="width50" cellspacing="1">
+<tr>
+<td class="form-title" colspan="3">
+<a href="<?php echo $link ?>"><?php echo lang_get( 'cat_definition' ) ?></a>
+</td>
+</tr>
 
 <tr <?php echo helper_alternate_class() ?>>
 <td class="category">

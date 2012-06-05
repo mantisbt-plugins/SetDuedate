@@ -6,7 +6,7 @@ class SetDuedatePlugin extends MantisPlugin {
 		$this->name = 'SetDuedate';    
 		$this->description = 'Ability to set duedate upon registering';    
 		$this->page = 'config';           
-		$this->version = '2.11';     
+		$this->version = '3.00';     
 		$this->requires = array( 'MantisCore' => '1.2.0', );
 		$this->author = 'Cas Nuy / Istvan Baktai';        
 		$this->contact = '';       
@@ -34,13 +34,24 @@ class SetDuedatePlugin extends MantisPlugin {
 	function setDate($p_event,$p_bug_data) {
 		if ($p_bug_data->due_date == date_get_null() or $p_bug_data->due_date < time())
 			{
-			$priorities = array(10, 20, 30, 40, 50,60);
-			if (in_array($p_bug_data->priority, $priorities)) {
-				$days = plugin_config_get('duedate_days_priority_' . $p_bug_data->priority);
-			} else {
-				$days = plugin_config_get('duedate_days_default');
+			$days=0;
+			// first check if there is a definition on category level
+			$cat=$p_bug_data->category_id;
+			$cat_def_table	= plugin_table('defined');
+			$query = "select duedays from $cat_def_table where id=$cat";
+			$result= db_query_bound($query);
+			while ($row1= db_fetch_array($result)){
+				$days  = $row1['duedays'];
 			}
-
+			// if nothing found, we use the default Priority based calculation
+			if ($days == 0){
+				$priorities = array(10, 20, 30, 40, 50,60);
+				if (in_array($p_bug_data->priority, $priorities)) {
+					$days = plugin_config_get('duedate_days_priority_' . $p_bug_data->priority);
+				} else {
+					$days = plugin_config_get('duedate_days_default');
+				}
+			}
 			$bookdate= time() ;
 			$i = 1;
 			while ($i <= $days) {
@@ -56,4 +67,14 @@ class SetDuedatePlugin extends MantisPlugin {
 		}
 		return $p_bug_data;
 	}
+	
+	function schema() {
+		return array(
+			array( "CreateTableSQL", array( plugin_table("defined"), "
+				id			I		NOTNULL UNSIGNED  PRIMARY,
+				duedays		I		NOTNULL UNSIGNED
+				"  ),  ),
+		);
+	} 	
+
 }

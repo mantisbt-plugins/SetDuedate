@@ -19,5 +19,9 @@ If lets say you want developers to set their own due dates, but you want your re
 to forced use the the default ones you can use this:
 $g_due_date_update_threshold = DEVELOPER;
 
+As of version 3, it is also possible to set the number of days by project/category.
+In case this is used, it will override the priority settings.
+This is only available for defined categories defined per project.
+
 Cas Nuy / Istvan Baktai
 01/03/2011
