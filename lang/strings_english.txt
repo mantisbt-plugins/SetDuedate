@@ -4,9 +4,10 @@
 	$s_duedate_days ="Minimum due date in days for undefined priorities";
 	$s_duedate_priority ="Default due date in days for priority: ";
 	$s_change_configuration ="Update Config";
-	$s_cat_definition ="Define Duedays by category";
+	$s_cat_definition ="Define Duedays by category/priority";
 	$s_prio_definition ="Define Duedays by Priority";
 	$s_due_submit ="Add definition";
 	$s_cat_title ="Project<=>Category";
 	$s_cat_duedays = "Days";
 	$s_due_remove ="Remove";
+

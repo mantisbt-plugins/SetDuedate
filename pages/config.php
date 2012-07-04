@@ -40,11 +40,10 @@ $t_priority_levels = MantisEnum::getValues( config_get( 'priority_enum_string' )
 			<input type="text" size="3" maxlength="3" name="<?php echo('duedate_days_priority_' . $t_priority_level)?>" value="<?php echo plugin_config_get( "duedate_days_priority_" . $t_priority_level )?>"/>
 			</td>
 			</tr>
-
+<td></td>
 
 			<?php
 			}
-
 ?>
 
 <tr>

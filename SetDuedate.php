@@ -6,7 +6,7 @@ class SetDuedatePlugin extends MantisPlugin {
 		$this->name = 'SetDuedate';    
 		$this->description = 'Ability to set duedate upon registering';    
 		$this->page = 'config';           
-		$this->version = '3.00';     
+		$this->version = '3.10';     
 		$this->requires = array( 'MantisCore' => '1.2.0', );
 		$this->author = 'Cas Nuy / Istvan Baktai';        
 		$this->contact = '';       
@@ -38,10 +38,10 @@ class SetDuedatePlugin extends MantisPlugin {
 			// first check if there is a definition on category level
 			$cat=$p_bug_data->category_id;
 			$cat_def_table	= plugin_table('defined');
-			$query = "select duedays from $cat_def_table where id=$cat";
+			$query = "select * from $cat_def_table where id=$cat";
 			$result= db_query_bound($query);
 			while ($row1= db_fetch_array($result)){
-				$days  = $row1['duedays'];
+					$days  = $row1['days'. $p_bug_data->priority];
 			}
 			// if nothing found, we use the default Priority based calculation
 			if ($days == 0){
@@ -73,6 +73,12 @@ class SetDuedatePlugin extends MantisPlugin {
 			array( "CreateTableSQL", array( plugin_table("defined"), "
 				id			I		NOTNULL UNSIGNED  PRIMARY,
 				duedays		I		NOTNULL UNSIGNED
+				days10		I		NOTNULL UNSIGNED
+				days20		I		NOTNULL UNSIGNED
+				days30		I		NOTNULL UNSIGNED
+				days40		I		NOTNULL UNSIGNED
+				days50		I		NOTNULL UNSIGNED
+				days60		I		NOTNULL UNSIGNED
 				"  ),  ),
 		);
 	} 	

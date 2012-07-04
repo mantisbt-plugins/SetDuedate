@@ -11,6 +11,7 @@ $f_duedate_days_priority_40 = gpc_get_int( 'duedate_days_priority_40', 7 );
 $f_duedate_days_priority_50 = gpc_get_int( 'duedate_days_priority_50', 3 );
 $f_duedate_days_priority_60 = gpc_get_int( 'duedate_days_priority_60', 1 );
 
+
 // update results
 plugin_config_set( 'duedate_days_default', $f_duedate_days_default );
 plugin_config_set( 'duedate_days_priority_10', $f_duedate_days_priority_10 );

@@ -14,15 +14,20 @@ $cat_def_table	= plugin_table('defined');
 <input type="hidden" name="table" value="<?php echo $cat_def_table;  ?>">
 <table align="center" class="width50" cellspacing="1">
 <tr>
-<td class="form-title" colspan="3">
+<td class="form-title" colspan="8">
 <a href="<?php echo $link ?>"><?php echo lang_get( 'prio_definition' ) ?></a>
 </td>
 </tr>
 <br>
 <tr class="row-category">
 <td></td>
-<td><div align="center"><?php echo lang_get( 'cat_title' ); ?>
-<td><div align="center"><?php echo lang_get( 'cat_duedays' ); ?></div></td>
+<td><div align="center"><?php echo lang_get( 'cat_title' ); ?></div>
+<td><?php echo MantisEnum::getLabel( lang_get( 'priority_enum_string' ), 10); ?></td>
+<td><?php echo MantisEnum::getLabel( lang_get( 'priority_enum_string' ), 20); ?></td>
+<td><?php echo MantisEnum::getLabel( lang_get( 'priority_enum_string' ), 30); ?></td>
+<td><?php echo MantisEnum::getLabel( lang_get( 'priority_enum_string' ), 40); ?></td>
+<td><?php echo MantisEnum::getLabel( lang_get( 'priority_enum_string' ), 50); ?></td>
+<td><?php echo MantisEnum::getLabel( lang_get( 'priority_enum_string' ), 60); ?></td>
 <td>&nbsp;</td>
 </tr
 <tr <?php echo helper_alternate_class() ?>>
@@ -43,15 +48,18 @@ while ($row1= db_fetch_array($result)){
 echo '</select>';
 ?>
 </td>
-<td><div align="left">
-<input name="due_days" type="text" size=5 maxlength=5 >
-</div>
+<td><input name="days10" type="text" size=5 maxlength=5 ></td>
+<td><input name="days20" type="text" size=5 maxlength=5 ></td>
+<td><input name="days30" type="text" size=5 maxlength=5 ></td>
+<td><input name="days40" type="text" size=5 maxlength=5 ></td>
+<td><input name="days50" type="text" size=5 maxlength=5 ></td>
+<td><input name="days60" type="text" size=5 maxlength=5 ></td>
 <td><input name="<?php echo lang_get( 'due_submit' ) ?>" type="submit" value="<?php echo lang_get( 'due_submit' ) ?>">
 </td>
 </tr>
 <?php
 	# Pull all Record entries
-	$query = "SELECT a.id,c.name as prjname,b.name as catname,a.duedays FROM $cat_def_table as a,$cat_table as b,$prj_table as c  WHERE a.id =b.id and b.project_id=c.id order by prjname,catname";
+	$query = "SELECT a.id,c.name as prjname,b.name as catname,a.days10,a.days20,a.days30,a.days40,a.days50,a.days60 FROM $cat_def_table as a,$cat_table as b,$prj_table as c  WHERE a.id =b.id and b.project_id=c.id order by prjname,catname";
 	$result = db_query_bound($query);
 	while ($row = db_fetch_array($result)) {
 		$projcatname  = $row['prjname'];
@@ -61,7 +69,12 @@ echo '</select>';
 		<tr>
 		<td><?php echo $row['id'] ?></td>
 		<td><?php echo $projcatname ?></td>
-		<td><?php echo $row['duedays'] ?></td>
+		<td><?php echo $row['days10'] ?></td>
+		<td><?php echo $row['days20'] ?></td>
+		<td><?php echo $row['days30'] ?></td>
+		<td><?php echo $row['days40'] ?></td>
+		<td><?php echo $row['days50'] ?></td>
+		<td><?php echo $row['days60'] ?></td>
 		<td>
 		<a href="plugins/SetDuedate/pages/duedate_delete.php?delete_id=<?php echo $row["id"]; ?>&table=<?php echo $cat_def_table; ?>"><?php echo lang_get( 'due_remove' ) ?></a>
 

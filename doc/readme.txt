@@ -23,5 +23,7 @@ As of version 3, it is also possible to set the number of days by project/catego
 In case this is used, it will override the priority settings.
 This is only available for defined categories defined per project.
 
+You can use my Reminder plugin to send emails as and when the duedate is gettuing near.
+
 Cas Nuy / Istvan Baktai
 01/03/2011
