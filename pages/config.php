@@ -46,6 +46,21 @@ $t_priority_levels = MantisEnum::getValues( config_get( 'priority_enum_string' )
 			}
 ?>
 
+<tr <?php echo helper_alternate_class( )?>>
+<td class="category" width="60%">
+<?php echo lang_get( 'overrule_duedate' )?>
+</td>
+<td class="center" width="20%">
+<label><input type="radio" name='duedate_overrule' value="1" <?php echo( ON == plugin_config_get( 'duedate_overrule' ) ) ? 'checked="checked" ' : ''?>/>
+<?php echo lang_get( 'duedate_enabled' )?></label>
+<label><input type="radio" name='duedate_overrule' value="0" <?php echo( OFF == plugin_config_get( 'duedate_overrule' ) )? 'checked="checked" ' : ''?>/>
+<?php echo lang_get( 'duedate_disabled' )?></label>
+</td>
+</tr> 
+
+
+
+
 <tr>
 <td class="center" colspan="3">
 <input type="submit" class="button" value="<?php echo lang_get( 'change_configuration' ) ?>" />

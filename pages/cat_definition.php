@@ -69,12 +69,12 @@ echo '</select>';
 		<tr>
 		<td><?php echo $row['id'] ?></td>
 		<td><?php echo $projcatname ?></td>
-		<td><?php echo $row['days10'] ?></td>
-		<td><?php echo $row['days20'] ?></td>
-		<td><?php echo $row['days30'] ?></td>
-		<td><?php echo $row['days40'] ?></td>
-		<td><?php echo $row['days50'] ?></td>
-		<td><?php echo $row['days60'] ?></td>
+		<td><div align="center"><?php echo $row['days10'] ?></td>
+		<td><div align="center"><?php echo $row['days20'] ?></td>
+		<td><div align="center"><?php echo $row['days30'] ?></td>
+		<td><div align="center"><?php echo $row['days40'] ?></td>
+		<td><div align="center"><?php echo $row['days50'] ?></td>
+		<td><div align="center"><?php echo $row['days60'] ?></td>
 		<td>
 		<a href="plugins/SetDuedate/pages/duedate_delete.php?delete_id=<?php echo $row["id"]; ?>&table=<?php echo $cat_def_table; ?>"><?php echo lang_get( 'due_remove' ) ?></a>
 

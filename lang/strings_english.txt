@@ -10,4 +10,7 @@
 	$s_cat_title ="Project<=>Category";
 	$s_cat_duedays = "Days";
 	$s_due_remove ="Remove";
+	$s_duedate_enabled= 'Yes';
+	$s_duedate_disabled= 'No'; 
+	$s_overrule_duedate = 'Adjust duedate after each update';
 
