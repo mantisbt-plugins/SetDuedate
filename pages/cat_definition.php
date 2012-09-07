@@ -22,12 +22,9 @@ $cat_def_table	= plugin_table('defined');
 <tr class="row-category">
 <td></td>
 <td><div align="center"><?php echo lang_get( 'cat_title' ); ?></div>
-<td><?php echo MantisEnum::getLabel( lang_get( 'priority_enum_string' ), 10); ?></td>
 <td><?php echo MantisEnum::getLabel( lang_get( 'priority_enum_string' ), 20); ?></td>
 <td><?php echo MantisEnum::getLabel( lang_get( 'priority_enum_string' ), 30); ?></td>
 <td><?php echo MantisEnum::getLabel( lang_get( 'priority_enum_string' ), 40); ?></td>
-<td><?php echo MantisEnum::getLabel( lang_get( 'priority_enum_string' ), 50); ?></td>
-<td><?php echo MantisEnum::getLabel( lang_get( 'priority_enum_string' ), 60); ?></td>
 <td>&nbsp;</td>
 </tr
 <tr <?php echo helper_alternate_class() ?>>
@@ -48,12 +45,9 @@ while ($row1= db_fetch_array($result)){
 echo '</select>';
 ?>
 </td>
-<td><input name="days10" type="text" size=5 maxlength=5 ></td>
 <td><input name="days20" type="text" size=5 maxlength=5 ></td>
 <td><input name="days30" type="text" size=5 maxlength=5 ></td>
 <td><input name="days40" type="text" size=5 maxlength=5 ></td>
-<td><input name="days50" type="text" size=5 maxlength=5 ></td>
-<td><input name="days60" type="text" size=5 maxlength=5 ></td>
 <td><input name="<?php echo lang_get( 'due_submit' ) ?>" type="submit" value="<?php echo lang_get( 'due_submit' ) ?>">
 </td>
 </tr>
@@ -69,12 +63,9 @@ echo '</select>';
 		<tr>
 		<td><?php echo $row['id'] ?></td>
 		<td><?php echo $projcatname ?></td>
-		<td><div align="center"><?php echo $row['days10'] ?></td>
 		<td><div align="center"><?php echo $row['days20'] ?></td>
 		<td><div align="center"><?php echo $row['days30'] ?></td>
 		<td><div align="center"><?php echo $row['days40'] ?></td>
-		<td><div align="center"><?php echo $row['days50'] ?></td>
-		<td><div align="center"><?php echo $row['days60'] ?></td>
 		<td>
 		<a href="plugins/SetDuedate/pages/duedate_delete.php?delete_id=<?php echo $row["id"]; ?>&table=<?php echo $cat_def_table; ?>"><?php echo lang_get( 'due_remove' ) ?></a>
 

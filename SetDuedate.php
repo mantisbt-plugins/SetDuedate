@@ -58,15 +58,35 @@ class SetDuedatePlugin extends MantisPlugin {
 				$days = plugin_config_get('duedate_days_default');
 			}
 		}
-		$bookdate= time() ;
+		$bookdate=$p_bug_data->date_submitted;
+		$date_info  = getdate( $bookdate );
+		if (($date_info["hours"]>20)  and ($date_info["hours"]<=23) and ($date_info["wday"] != 5) and ($date_info["wday"] != 6) and ($date_info["wday"] != 0)) {
+                                $bookdate += (11+24-$date_info["hours"])*3600-$date_info["minutes"]*60;
+                        }
+                        elseif(($date_info["hours"]>=0) and ($date_info["hours"]<11) and ($date_info["wday"] != 5) and ($date_info["wday"] != 6) and ($date_info["wday"] != 0)) {
+                                $bookdate += (11-$date_info["hours"])*3600-$date_info["minutes"]*60;
+                        }
+                        elseif (($date_info["hours"]>=20) and ($date_info["hours"]<=23) and ($date_info["wday"] == 5)) {
+                                $bookdate += (59+24-$date_info["hours"])*3600-$date_info["minutes"]*60;
+                        }
+                        elseif (($date_info["wday"] == 6)) {
+                                $bookdate += (35+24-$date_info["hours"])*3600-$date_info["minutes"]*60;
+                        }
+                        elseif (($date_info["wday"] == 0)) {
+                                $bookdate += (11+24-$date_info["hours"])*3600-$date_info["minutes"]*60;
+                        }
 		$i = 1;
 		while ($i <= $days) {
-			$bookdate += 86400; // Add a day.
+			$bookdate += 3600; // Add a hour.
 			$date_info  = getdate( $bookdate );
-			if (($date_info["wday"] == 0) or ($date_info["wday"] == 6) )  {
-				$bookdate += 86400; // Add a day.
-				continue;
-			}
+                        if (($date_info["wday"] != 5) and ($date_info["wday"] != 6) and ($date_info["wday"] != 0) and ((($date_info["hours"] == 20) and ($date_info["minutes"]>0)) or ($date_info["hours"] == 21)) )  {
+                                                $bookdate += (11+24-$date_info["hours"])*3600;
+                                                continue;
+                                        }
+                                        elseif (($date_info["wday"] == 5) and ((($date_info["hours"] == 20) and ($date_info["minutes"]>0)) or ($date_info["hours"] == 21)))  {
+                                                $bookdate += (59+24-$date_info["hours"])*3600;
+                                                continue;
+					}
 			$i++;
 		}
 		$p_bug_data->due_date = $bookdate;
@@ -96,19 +116,39 @@ class SetDuedatePlugin extends MantisPlugin {
 				}
 			}
 			$bookdate= time() ;
+			$date_info  = getdate( $bookdate );
+                        if (($date_info["hours"]>20)  and ($date_info["hours"]<=23) and ($date_info["wday"] != 5) and ($date_info["wday"] != 6) and ($date_info["wday"] != 0)) {
+				$bookdate += (11+24-$date_info["hours"])*3600-$date_info["minutes"]*60;
+			}
+                        elseif(($date_info["hours"]>=0) and ($date_info["hours"]<11) and ($date_info["wday"] != 5) and ($date_info["wday"] != 6) and ($date_info["wday"] != 0)) {
+                        	$bookdate += (11-$date_info["hours"])*3600-$date_info["minutes"]*60; 
+			}
+                        elseif (($date_info["hours"]>=20) and ($date_info["hours"]<=23) and ($date_info["wday"] == 5)) {
+                                $bookdate += (59+24-$date_info["hours"])*3600-$date_info["minutes"]*60;
+                        }
+			elseif (($date_info["wday"] == 6)) {
+                                $bookdate += (35+24-$date_info["hours"])*3600-$date_info["minutes"]*60;
+                        }
+			elseif (($date_info["wday"] == 0)) {
+                                $bookdate += (11+24-$date_info["hours"])*3600-$date_info["minutes"]*60;
+                        }
 			$i = 1;
 			while ($i <= $days) {
-				$bookdate += 86400; // Add a day.
+				$bookdate += 3600; // Add a day.
 				$date_info  = getdate( $bookdate );
-				if (($date_info["wday"] == 0) or ($date_info["wday"] == 6) )  {
-					$bookdate += 86400; // Add a day.
-					continue;
-				}
+                        		if (($date_info["wday"] != 5) and ($date_info["wday"] != 6) and ($date_info["wday"] != 0) and ((($date_info["hours"] == 20) and ($date_info["minutes"]>0)) or ($date_info["hours"] == 21)) )  {
+		                                $bookdate += (11+24-$date_info["hours"])*3600;
+                		                continue;
+                        		}
+					elseif (($date_info["wday"] == 5) and ((($date_info["hours"] == 20) and ($date_info["minutes"]>0)) or ($date_info["hours"] == 21)))  {
+                                		$bookdate += (59+24-$date_info["hours"])*3600;
+		                                continue;				
+					}	
 				$i++;
 			}
 			$p_bug_data->due_date = $bookdate;
-		}
 		return $p_bug_data;
+		}
 	}
 	
 	function schema() {
