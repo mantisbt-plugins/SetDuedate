@@ -12,7 +12,7 @@ $cat_def_table	= plugin_table('defined');
 ?>
 <div class="col-md-12 col-xs-12">
 <div class="space-10"></div>
-<div class="form-container" > 
+<div class="form-container" >
 <br/>
 <form action="<?php echo plugin_page( 'due_cat_add' ) ?>" method="post">
 <div class="widget-box widget-color-blue2">
@@ -24,8 +24,8 @@ $cat_def_table	= plugin_table('defined');
 </div>
 <div class="widget-body">
 <div class="widget-main no-padding">
-<div class="table-responsive"> 
-<table class="table table-bordered table-condensed table-striped"> 
+<div class="table-responsive">
+<table class="table table-bordered table-condensed table-striped">
 <input type="hidden" name="table" value="<?php echo $cat_def_table;  ?>">
 
 <tr>
@@ -58,7 +58,7 @@ while ($row1= db_fetch_array($result)){
 	$projcatname .= '<=>';
 	$projcatname .= $row1['catname'];
 	echo '<option value="'. $row1['id'] .'"';
-	echo '>' . $projcatname . '</option>'; 
+	echo '>' . $projcatname . '</option>';
 }
 echo '</select>';
 ?>

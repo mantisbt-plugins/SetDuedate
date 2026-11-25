@@ -9,7 +9,7 @@ $link=plugin_page('cat_definition');
 ?>
 <div class="col-md-12 col-xs-12">
 <div class="space-10"></div>
-<div class="form-container" > 
+<div class="form-container" >
 <br/>
 <form action="<?php echo plugin_page( 'config_edit' ) ?>" method="post">
 <div class="widget-box widget-color-blue2">
@@ -21,8 +21,8 @@ $link=plugin_page('cat_definition');
 </div>
 <div class="widget-body">
 <div class="widget-main no-padding">
-<div class="table-responsive"> 
-<table class="table table-bordered table-condensed table-striped"> 
+<div class="table-responsive">
+<table class="table table-bordered table-condensed table-striped">
 <tr>
 <td class="form-title" colspan="3">
 <a href="<?php echo $link ?>"><?php echo lang_get( 'cat_definition' ) ?></a>
@@ -41,9 +41,9 @@ $link=plugin_page('cat_definition');
 <?php
 $t_priority_levels = MantisEnum::getValues( config_get( 'priority_enum_string' ) );
 
-		foreach( $t_priority_levels as $t_priority_level ) 
+		foreach( $t_priority_levels as $t_priority_level )
 			{
-			$t_priority_string = MantisEnum::getLabel( lang_get( 'priority_enum_string' ), $t_priority_level); 
+			$t_priority_string = MantisEnum::getLabel( lang_get( 'priority_enum_string' ), $t_priority_level);
 			?>
 			<tr >
 			<td class="category">
@@ -69,7 +69,7 @@ $t_priority_levels = MantisEnum::getValues( config_get( 'priority_enum_string' )
 <label><input type="radio" name='duedate_overrule' value="0" <?php echo( OFF == plugin_config_get( 'duedate_overrule' ) )? 'checked="checked" ' : ''?>/>
 <?php echo lang_get( 'duedate_disabled' )?></label>
 </td>
-</tr> 
+</tr>
 
 <tr >
 <td class="category" width="60%">
@@ -81,7 +81,7 @@ $t_priority_levels = MantisEnum::getValues( config_get( 'priority_enum_string' )
 <label><input type="radio" name='duedate_skip' value="0" <?php echo( OFF == plugin_config_get( 'duedate_skip' ) )? 'checked="checked" ' : ''?>/>
 <?php echo lang_get( 'duedate_disabled' )?></label>
 </td>
-</tr> 
+</tr>
 
 </table>
 </div>

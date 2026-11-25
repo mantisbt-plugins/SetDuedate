@@ -10,7 +10,7 @@ $days40 		= $_REQUEST['days40'];
 $days50 		= $_REQUEST['days50'];
 $days60 		= $_REQUEST['days60'];
 $query = "INSERT INTO $table ( id,days10,days20,days30,days40,days50,days60 ) VALUES (  '$category','$days10','$days20','$days30','$days40','$days50','$days60')";
-if(!db_query($query)){ 
+if(!db_query($query)){
 	trigger_error( 'ERROR_DB_QUERY_FAILED', ERROR );
 }
 $link="/plugin.php?page=SetDuedate/cat_definition";

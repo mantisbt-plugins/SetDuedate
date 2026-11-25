@@ -3,13 +3,13 @@
 class SetDuedatePlugin extends MantisPlugin {
 
 	function register() {
-		$this->name = 'SetDuedate';    
-		$this->description = 'Ability to set duedate upon registering';    
-		$this->page = 'config';           
+		$this->name = 'SetDuedate';
+		$this->description = 'Ability to set duedate upon registering';
+		$this->page = 'config';
 		$this->version = '4.06';
 		$this->requires = array( 'MantisCore' => '2.0.0', );
-		$this->author = 'Cas Nuy / Istvan Baktai';        
-		$this->contact = '';       
+		$this->author = 'Cas Nuy / Istvan Baktai';
+		$this->contact = '';
 		$this->url = 'https://github.com/mantisbt-plugins/SetDuedate';
 	}
 
@@ -28,7 +28,7 @@ class SetDuedatePlugin extends MantisPlugin {
 	}
 
 
-	function init() { 
+	function init() {
 		plugin_event_hook( 'EVENT_REPORT_BUG_DATA', 'setDate' );
 		plugin_event_hook( 'EVENT_UPDATE_BUG', 'ChangeDate' );
 	}
@@ -57,7 +57,7 @@ class SetDuedatePlugin extends MantisPlugin {
 			if ( ON == $skip ) {
 				return;
 			}
-			
+
 			$priorities = array(10, 20, 30, 40, 50,60);
 			if (in_array($p_bug_data->priority, $priorities)) {
 				$days = plugin_config_get('duedate_days_priority_' . $p_bug_data->priority);
@@ -121,7 +121,7 @@ class SetDuedatePlugin extends MantisPlugin {
 		}
 		return $p_bug_data;
 	}
-	
+
 	function schema() {
 		return array(
 			array( "CreateTableSQL", array( plugin_table("defined"), "
@@ -134,6 +134,6 @@ class SetDuedatePlugin extends MantisPlugin {
 				days60		I		NOTNULL UNSIGNED
 				"  ),  ),
 		);
-	} 	
+	}
 
 }
