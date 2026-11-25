@@ -1,5 +1,12 @@
 # SetDueDate plugin for MantisBT
 
+> [!IMPORTANT]
+> ### ⚠️ LOOKING FOR A NEW MAINTAINER ⚠️
+> This plugin is currently unsupported. If you are interested in taking over its
+> maintenance, please [open an issue](https://github.com/mantisbt-plugins/SetDueDate/issues/new?title=Plugin+takeover)  
+> or post a message in the MantisBT [Gitter channel](https://gitter.im/mantisbt/mantisbt)
+> to request access.
+
 Copyright (c) 2010, 2024 Cas Nuy & Istvan Baktai   
 
 Released under the [GNU General Public License version 3](https://opensource.org/license/gpl-3-0).
