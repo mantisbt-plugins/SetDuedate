@@ -1,18 +1,33 @@
 <?php
 auth_reauthenticate();
 access_ensure_global_level( config_get( 'manage_plugin_threshold' ) );
-html_page_top1( lang_get( 'plugin_format_title' ) );
-html_page_top2();
+layout_page_header( lang_get( 'plugin_format_title' ) );
+layout_page_begin();
+
 print_manage_menu();
 $link=plugin_page('config');
-$cat_table= db_get_table( 'mantis_category_table' );
-$prj_table= db_get_table( 'mantis_project_table' );
+$cat_table= db_get_table( 'category' );
+$prj_table= db_get_table( 'project' );
 $cat_def_table	= plugin_table('defined');
 ?>
+<div class="col-md-12 col-xs-12">
+<div class="space-10"></div>
+<div class="form-container" > 
 <br/>
 <form action="<?php echo plugin_page( 'due_cat_add' ) ?>" method="post">
+<div class="widget-box widget-color-blue2">
+<div class="widget-header widget-header-small">
+	<h4 class="widget-title lighter">
+		<i class="ace-icon fa fa-text-width"></i>
+		<?php echo lang_get( 'plugin_format_title' ) . ': ' . lang_get( 'plugin_format_config' )?>
+	</h4>
+</div>
+<div class="widget-body">
+<div class="widget-main no-padding">
+<div class="table-responsive"> 
+<table class="table table-bordered table-condensed table-striped"> 
 <input type="hidden" name="table" value="<?php echo $cat_def_table;  ?>">
-<table align="center" class="width50" cellspacing="1">
+
 <tr>
 <td class="form-title" colspan="8">
 <a href="<?php echo $link ?>"><?php echo lang_get( 'prio_definition' ) ?></a>
@@ -30,13 +45,13 @@ $cat_def_table	= plugin_table('defined');
 <td><?php echo MantisEnum::getLabel( lang_get( 'priority_enum_string' ), 60); ?></td>
 <td>&nbsp;</td>
 </tr
-<tr <?php echo helper_alternate_class() ?>>
+<tr >
 
 <td></td>
 <td>
 <?php
 $query="select a.id,b.name as prjname,a.name as catname from $cat_table as a,$prj_table as b where a.project_id=b.id order by prjname,catname";
-$result=db_query_bound($query);
+$result=db_query($query);
 echo '<select name="sel_cat">';
 while ($row1= db_fetch_array($result)){
 	$projcatname  = $row1['prjname'];
@@ -60,7 +75,7 @@ echo '</select>';
 <?php
 	# Pull all Record entries
 	$query = "SELECT a.id,c.name as prjname,b.name as catname,a.days10,a.days20,a.days30,a.days40,a.days50,a.days60 FROM $cat_def_table as a,$cat_table as b,$prj_table as c  WHERE a.id =b.id and b.project_id=c.id order by prjname,catname";
-	$result = db_query_bound($query);
+	$result = db_query($query);
 	while ($row = db_fetch_array($result)) {
 		$projcatname  = $row['prjname'];
 		$projcatname .= '<=>';
@@ -84,9 +99,16 @@ echo '</select>';
 ?>
 
 
-
-
 </table>
-<form>
+</div>
+</div>
+<div class="widget-toolbox padding-8 clearfix">
+	<input type="submit" class="btn btn-primary btn-white btn-round" value="<?php echo lang_get( 'change_configuration' )?>" />
+</div>
+</div>
+</div>
+</form>
+</div>
+</div>
 <?php
-html_page_bottom1( __FILE__ );
+layout_page_end( );

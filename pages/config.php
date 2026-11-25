@@ -1,22 +1,35 @@
 <?php
 auth_reauthenticate();
 access_ensure_global_level( config_get( 'manage_plugin_threshold' ) );
-html_page_top1( lang_get( 'plugin_format_title' ) );
-html_page_top2();
+layout_page_header( lang_get( 'plugin_format_title' ) );
+layout_page_begin( 'config_page.php' );
 print_manage_menu();
 $link=plugin_page('cat_definition');
 
 ?>
+<div class="col-md-12 col-xs-12">
+<div class="space-10"></div>
+<div class="form-container" > 
 <br/>
 <form action="<?php echo plugin_page( 'config_edit' ) ?>" method="post">
-<table align="center" class="width50" cellspacing="1">
+<div class="widget-box widget-color-blue2">
+<div class="widget-header widget-header-small">
+	<h4 class="widget-title lighter">
+		<i class="ace-icon fa fa-text-width"></i>
+		<?php echo lang_get( 'plugin_format_title' ) . ': ' . lang_get( 'plugin_format_config' )?>
+	</h4>
+</div>
+<div class="widget-body">
+<div class="widget-main no-padding">
+<div class="table-responsive"> 
+<table class="table table-bordered table-condensed table-striped"> 
 <tr>
 <td class="form-title" colspan="3">
 <a href="<?php echo $link ?>"><?php echo lang_get( 'cat_definition' ) ?></a>
 </td>
 </tr>
 
-<tr <?php echo helper_alternate_class() ?>>
+<tr >
 <td class="category">
 <?php echo lang_get( 'duedate_days' ) ?>
 </td>
@@ -32,7 +45,7 @@ $t_priority_levels = MantisEnum::getValues( config_get( 'priority_enum_string' )
 			{
 			$t_priority_string = MantisEnum::getLabel( lang_get( 'priority_enum_string' ), $t_priority_level); 
 			?>
-			<tr <?php echo helper_alternate_class() ?>>
+			<tr >
 			<td class="category">
 			<?php echo lang_get( 'duedate_priority' ) . $t_priority_string ?>
 			</td>
@@ -46,7 +59,7 @@ $t_priority_levels = MantisEnum::getValues( config_get( 'priority_enum_string' )
 			}
 ?>
 
-<tr <?php echo helper_alternate_class( )?>>
+<tr >
 <td class="category" width="60%">
 <?php echo lang_get( 'overrule_duedate' )?>
 </td>
@@ -58,16 +71,16 @@ $t_priority_levels = MantisEnum::getValues( config_get( 'priority_enum_string' )
 </td>
 </tr> 
 
-
-
-
-<tr>
-<td class="center" colspan="3">
-<input type="submit" class="button" value="<?php echo lang_get( 'change_configuration' ) ?>" />
-</td>
-</tr>
-
 </table>
-<form>
+</div>
+</div>
+<div class="widget-toolbox padding-8 clearfix">
+	<input type="submit" class="btn btn-primary btn-white btn-round" value="<?php echo lang_get( 'change_configuration' )?>" />
+</div>
+</div>
+</div>
+</form>
+</div>
+</div>
 <?php
-html_page_bottom1( __FILE__ );
+layout_page_end(  );

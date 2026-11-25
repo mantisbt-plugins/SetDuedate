@@ -6,6 +6,6 @@ $table = $form_vars['table'] ;
 require_once( '../../../core.php' );
 # Deleting definition
 $query = "DELETE FROM $table WHERE id = $delete_id";        
-db_query_bound($query);
+db_query($query);
 $link="/plugin.php?page=SetDuedate/cat_definition";
 print_header_redirect( $link);

@@ -6,11 +6,11 @@ class SetDuedatePlugin extends MantisPlugin {
 		$this->name = 'SetDuedate';    
 		$this->description = 'Ability to set duedate upon registering';    
 		$this->page = 'config';           
-		$this->version = '3.20';     
-		$this->requires = array( 'MantisCore' => '1.2.0', );
+		$this->version = '4.03';     
+		$this->requires = array( 'MantisCore' => '2.0.0', );
 		$this->author = 'Cas Nuy / Istvan Baktai';        
-		$this->contact = '';       
-		$this->url = '';           
+		$this->contact = 'cas-at-nuy.info';       
+		$this->url = 'https://github.com/mantisbt-plugins/SetDuedate';           
 	}
 
 	function config() {
@@ -32,7 +32,7 @@ class SetDuedatePlugin extends MantisPlugin {
 		plugin_event_hook( 'EVENT_UPDATE_BUG', 'ChangeDate' );
 	}
 
- 	function ChangeDate($p_event,$p_bug_data, $p_bug_id) {
+ 	function ChangeDate($p_event,$t_updated_bug, $t_existing_bug) {
 		if (substr($_SERVER['HTTP_REFERER'],-19) <> 'bug_update_page.php'){
 			return;
 		}
@@ -41,11 +41,12 @@ class SetDuedatePlugin extends MantisPlugin {
 			return;
 		}
 		$days=0;
+		$p_bug_data = $t_updated_bug;
 		// first check if there is a definition on category level
 		$cat=$p_bug_data->category_id;
 		$cat_def_table	= plugin_table('defined');
 		$query = "select * from $cat_def_table where id=$cat";
-		$result= db_query_bound($query);
+		$result= db_query($query);
 		while ($row1= db_fetch_array($result)){
 				$days  = $row1['days'. $p_bug_data->priority];
 		}
@@ -82,7 +83,7 @@ class SetDuedatePlugin extends MantisPlugin {
 			$cat=$p_bug_data->category_id;
 			$cat_def_table	= plugin_table('defined');
 			$query = "select * from $cat_def_table where id=$cat";
-			$result= db_query_bound($query);
+			$result= db_query($query);
 			while ($row1= db_fetch_array($result)){
 					$days  = $row1['days'. $p_bug_data->priority];
 			}
